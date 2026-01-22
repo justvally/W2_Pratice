@@ -14,18 +14,24 @@ const SHOPPING_CART = [
   { id: 3, quantity: 1 },
 ];
 
-/**
- *  TODO  : Complete this function to get the total amount of the current shopping cart.
+ /*TODO  : Complete this function to get the total amount of the current shopping cart.
  * @returns the Shopping cart total amount
  */
 function getCartTotalAmount() {
   let result = 0;
-  // Write your code here
+
+  for (let i = 0; i < SHOPPING_CART.length; i++) {
+    for (let j = 0; j < PRODUCTS.length; j++) {
+      if (SHOPPING_CART[i].id === PRODUCTS[j].id) {
+        result += SHOPPING_CART[i].quantity * PRODUCTS[j].price;
+      }
+    }
+  }
+
   return result;
 }
 
-/**
- *  TODO  : Complete this function to add a product to the shopping cart
+ /*  TODO  : Complete this function to add a product to the shopping cart
  *
  *  - CASE 1 : if the product id already exists in the cart, just increment its quantity
  *      example :  addProductToCart(1)    :   [{ id: 1, quantity: 2 }]   ------>   [{ id: 1, quantity: 3 }]
@@ -36,7 +42,18 @@ function getCartTotalAmount() {
  * @param {*} productId  the product id to add
  */
 function addProductToCart(productId) {
-  // Write your code here
+  let exists = false;
+  for (let i = 0; i < SHOPPING_CART.length; i++) {
+    if (SHOPPING_CART[i].id === productId) {
+      SHOPPING_CART[i].quantity++;
+      exists = true;
+      break;
+    }
+  }
+
+  if (!exists) {
+    SHOPPING_CART.push({ id: productId, quantity: 1 });
+  }
 }
 
 /**
@@ -54,7 +71,16 @@ function addProductToCart(productId) {
  * @param {*} productId  the product id to add
  */
 function removeProductFromCart(productId) {
-  // Write your code here
+  for (let i = 0; i < SHOPPING_CART.length; i++) {
+    if (SHOPPING_CART[i].id === productId) {
+      if (SHOPPING_CART[i].quantity >= 2) {
+        SHOPPING_CART[i].quantity--;
+      } else {
+        SHOPPING_CART.splice(i, 1);
+      }
+      break;
+    }
+  }
 }
 
 // --------------------------------------------------------
